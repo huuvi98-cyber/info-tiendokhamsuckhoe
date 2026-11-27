@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { RotateCcw } from 'lucide-react';
 import { AnimatedCounter } from './AnimatedCounter';
 
 const HERO_IMAGE =
@@ -9,15 +8,10 @@ const HERO_IMAGE =
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export function MotionInfographic() {
-  const [globalReplay, setGlobalReplay] = useState(0);
   const [cardReplay, setCardReplay] = useState<[number, number, number, number]>([
     0, 0, 0, 0,
   ]);
   const [imgFailed, setImgFailed] = useState(false);
-
-  const handleReplayAll = () => {
-    setGlobalReplay((k) => k + 1);
-  };
 
   const handleReplayCard = (index: 0 | 1 | 2 | 3) => {
     setCardReplay((prev) => {
@@ -27,15 +21,14 @@ export function MotionInfographic() {
     });
   };
 
-  const key0 = globalReplay * 100 + cardReplay[0];
-  const key1 = globalReplay * 100 + cardReplay[1];
-  const key2 = globalReplay * 100 + cardReplay[2];
-  const key3 = globalReplay * 100 + cardReplay[3];
+  const key0 = cardReplay[0];
+  const key1 = cardReplay[1];
+  const key2 = cardReplay[2];
+  const key3 = cardReplay[3];
 
   return (
     <div className="min-h-screen w-full bg-slate-100 px-4 py-5 sm:px-8 sm:py-8 flex items-center justify-center">
       <motion.article
-        key={`frame-${globalReplay}`}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
@@ -64,7 +57,7 @@ export function MotionInfographic() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-                className="font-display text-2xl font-extrabold leading-[1.18] tracking-[0.075em] text-white text-balance sm:text-4xl lg:text-[2.75rem]"
+                className="font-display text-2xl font-extrabold leading-[1.18] tracking-[0.025em] text-white text-balance sm:text-4xl lg:text-[2.75rem]"
               >
                 Tiến độ khám sức khỏe định kỳ và lập Sổ sức khỏe điện tử
               </motion.h1>
@@ -77,17 +70,6 @@ export function MotionInfographic() {
                 aria-hidden="true"
               />
             </div>
-
-            {/* Icon-only Replay Control (Zero extra text) */}
-            <button
-              type="button"
-              onClick={handleReplayAll}
-              aria-label="Phát lại hiệu ứng đồ họa động"
-              title="Phát lại hiệu ứng"
-              className="no-print flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 transition-colors duration-150 hover:bg-white/20 hover:text-white active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            </button>
           </div>
         </header>
 
