@@ -1,0 +1,6 @@
+{
+  "name": "Chuyển đổi số Y tế TP.HCM — Infographic",
+  "description": "Infographic trực quan thể hiện tiến độ khám sức khỏe định kỳ, bệnh án điện tử và Sổ sức khỏe điện tử tại TP.HCM theo số liệu Sở Y tế TPHCM tính đến 23-11-2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
